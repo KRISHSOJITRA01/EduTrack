@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Edit Course | EduTrack{% endblock %}
+{% block content %}
+<h3 class="mb-3 text-center">✏ Edit Course</h3>
+<form method="POST" enctype="multipart/form-data" class="card p-4 shadow-soft card-rounded mx-auto" style="max-width:700px;">
+  <div class="mb-3">
+    <label class="form-label">Course Title</label>
+    <input type="text" name="title" class="form-control" value="{{ course[1] }}" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Description</label>
+    <textarea name="description" class="form-control" rows="3">{{ course[2] }}</textarea>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Course Link</label>
+    <input type="url" name="link" class="form-control" value="{{ course[4] }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Change Image</label>
+    <input type="file" name="image" class="form-control" accept="image/*">
+    {% if course[3] %}
+    <img src="{{ url_for('static', filename=course[3]) }}" class="mt-3 rounded" width="220">
+    {% endif %}
+  </div>
+  <button class="btn btn-success w-100">Update Course</button>
+</form>
+{% endblock %}

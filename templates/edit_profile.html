@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Edit Profile | EduTrack{% endblock %}
+{% block content %}
+<div class="card p-4 shadow-soft card-rounded mx-auto" style="max-width:700px;">
+  <h3 class="mb-3">Edit Profile</h3>
+  <form action="/edit_profile" method="POST" enctype="multipart/form-data">
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label>Email</label>
+        <input type="email" name="email" class="form-control" value="{{ user['email'] }}" required>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label>New Password</label>
+        <input type="password" name="password" class="form-control" required>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label>Upload Profile Picture</label>
+      <input type="file" name="profile_pic" class="form-control" accept="image/*">
+    </div>
+    <button class="btn btn-success">Update Profile</button>
+    <a href="/profile" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

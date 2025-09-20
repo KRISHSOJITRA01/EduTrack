@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Quiz | EduTrack{% endblock %}
+{% block content %}
+<h3>📝 Quiz</h3>
+<p>Time remaining: <span id="timer"></span></p>
+<form method="POST" id="quizForm" class="card p-3 shadow-soft card-rounded">
+  {% for q, opts in q_with_opts %}
+    <div class="mb-3">
+      <strong>Q{{ loop.index }}. {{ q[1] }}</strong>
+      <div class="ms-3 mt-2">
+        {% for o in opts %}
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="q_{{ q[0] }}" value="{{ o[0] }}" id="opt{{ o[0] }}">
+            <label class="form-check-label" for="opt{{ o[0] }}">{{ o[1] }}</label>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endfor %}
+  <button class="btn btn-success">Submit</button>
+</form>
+
+<script>
+  let total = {{ duration_sec }};
+  const timer = document.getElementById('timer');
+  const form = document.getElementById('quizForm');
+  const tick = () => {
+    let m = Math.floor(total/60), s = total%60;
+    timer.textContent = `${m}:${s.toString().padStart(2,'0')}`;
+    if (total <= 0) form.submit();
+    total--;
+  };
+  setInterval(tick, 1000); tick();
+</script>
+{% endblock %}

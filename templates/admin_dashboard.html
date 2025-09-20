@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | EduTrack{% endblock %}
+{% block content %}
+<h2 class="mb-4 text-center">👨‍🏫 Admin Dashboard</h2>
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card p-3 text-center card-rounded shadow-soft">
+      <h5>👥 Total Users</h5>
+      <p class="display-6">{{ total_users }}</p>
+      <a href="/manage_users" class="btn btn-outline-secondary btn-sm">Manage Users</a>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3 text-center card-rounded shadow-soft">
+      <h5>📚 Total Courses</h5>
+      <p class="display-6">{{ total_courses }}</p>
+      <a href="/add_course" class="btn btn-outline-primary btn-sm">Add Course</a>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3 text-center card-rounded shadow-soft">
+      <h5>📝 Quiz Attempts</h5>
+      <p class="display-6">{{ total_attempts }}</p>
+      <a href="/course_stats" class="btn btn-outline-warning btn-sm">Course Stats</a>
+    </div>
+  </div>
+</div>
+<div class="text-center mt-4">
+  <a href="/dashboard" class="btn btn-secondary">⬅ Back to Student Dashboard</a>
+</div>
+{% endblock %}

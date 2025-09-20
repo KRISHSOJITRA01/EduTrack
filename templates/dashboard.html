@@ -1,0 +1,79 @@
+{% extends "base.html" %} {% block title %}Dashboard | EduTrack{% endblock %}
+<a
+  href="{{ url_for('generate_certificate', course_id=course.id) }}"
+  class="btn btn-success"
+>
+  Download Certificate
+</a>
+{%block content %}
+<h2 class="mb-4 text-center">Welcome, {{ user['username'] }} 🎓</h2>
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card card-rounded shadow-soft p-3 text-center">
+      <h5>My Courses</h5>
+      <p class="display-6">{{ enrolled }}</p>
+      <div class="progress">
+        <div class="progress-bar bg-success" style="width: {{ progress_pct }}%">
+          {{ progress_pct }}%
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card card-rounded shadow-soft p-3 text-center">
+      <h5>Completed</h5>
+      <p class="display-6">{{ completed }}</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card card-rounded shadow-soft p-3 text-center">
+      <h5>Certificates</h5>
+      <p class="display-6">{{ completed }}</p>
+    </div>
+  </div>
+</div>
+
+<hr class="my-4" />
+
+<div class="d-flex justify-content-between align-items-center">
+  <h4>Courses</h4>
+  {% if session.get('role') == 'admin' %}
+  <a class="btn btn-primary" href="/add_course">➕ Add Course</a>
+  {% endif %}
+</div>
+<div class="row mt-3">
+  {% for c in courses %}
+  <div class="col-md-4">
+    <div class="card shadow-soft card-rounded mb-4">
+      {% if c[3] %}<img
+        src="{{ url_for('static', filename=c[3]) }}"
+        class="card-img-top"
+        style="height: 180px; object-fit: cover"
+      />{% endif %}
+      <div class="card-body">
+        <h5 class="card-title">{{ c[1] }}</h5>
+        <p class="card-text">{{ c[2] }}</p>
+        <a href="/course/{{ c[0] }}" class="btn btn-outline-primary btn-sm"
+          >View</a
+        >
+        {% if c[5] == 1 %}
+        <a href="/certificate/{{ c[0] }}" class="btn btn-success btn-sm"
+          >🎓 Certificate</a
+        >
+        {% endif %} {% if session.get('role') == 'admin' %}
+        <a href="/edit_course/{{ c[0] }}" class="btn btn-warning btn-sm"
+          >Edit</a
+        >
+        <a
+          href="/delete_course/{{ c[0] }}"
+          class="btn btn-danger btn-sm"
+          onclick="return confirm('Delete this course?')"
+          >Delete</a
+        >
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

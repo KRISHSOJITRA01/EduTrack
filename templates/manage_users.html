@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Manage Users | EduTrack{% endblock %}
+{% block content %}
+<h3 class="mb-3">👥 Manage Users</h3>
+<table class="table table-bordered table-hover bg-white">
+  <thead class="table-dark">
+    <tr><th>ID</th><th>Username</th><th>Email</th><th>Role</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+  {% for u in users %}
+    <tr>
+      <td>{{ u[0] }}</td>
+      <td>{{ u[1] }}</td>
+      <td>{{ u[2] }}</td>
+      <td>{{ u[3] }}</td>
+      <td>
+        {% if u[3] == 'student' %}
+          <a class="btn btn-sm btn-success" href="/update_role/{{ u[0] }}/admin">Make Admin</a>
+        {% else %}
+          <a class="btn btn-sm btn-warning" href="/update_role/{{ u[0] }}/student">Make Student</a>
+        {% endif %}
+        <a class="btn btn-sm btn-danger" href="/delete_user/{{ u[0] }}" onclick="return confirm('Delete this user?')">Delete</a>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<a href="/admin_dashboard" class="btn btn-secondary">⬅ Back</a>
+{% endblock %}
